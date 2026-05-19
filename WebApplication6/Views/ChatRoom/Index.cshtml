@@ -1,0 +1,26 @@
+﻿@model IEnumerable<WebApplication6.Models.ChatRoom>
+
+<h2>Chat Rooms</h2>
+
+<a class="btn btn-primary" href="/ChatRoom/Create">Create New Room</a>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var room in Model)
+        {
+            <tr>
+                <td>@room.Name</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/ChatRoom/Edit/@room.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/ChatRoom/Delete/@room.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

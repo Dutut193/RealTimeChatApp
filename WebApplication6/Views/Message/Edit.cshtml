@@ -1,0 +1,25 @@
+﻿@model WebApplication6.Models.Message
+
+<h2>Edit Message</h2>
+
+<form method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="form-group">
+        <label>Content</label>
+        <input class="form-control" name="Content" value="@Model.Content" />
+    </div>
+
+    <div class="form-group mt-2">
+        <label>User</label>
+        @Html.DropDownList("UserId", null, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Chat Room</label>
+        @Html.DropDownList("ChatRoomId", null, new { @class = "form-control" })
+    </div>
+
+    <button class="btn btn-primary mt-3">Save</button>
+    <a class="btn btn-secondary mt-3" href="/Message">Back</a>
+</form>

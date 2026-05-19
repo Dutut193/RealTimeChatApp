@@ -1,0 +1,10 @@
+﻿@model WebApplication6.Models.User
+
+<h2>Delete User</h2>
+
+<p>Are you sure you want to delete <strong>@Model.Username</strong>?</p>
+
+<form method="post">
+    <button class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/User">Cancel</a>
+</form>

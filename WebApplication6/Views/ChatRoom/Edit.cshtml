@@ -1,0 +1,15 @@
+﻿@model WebApplication6.Models.ChatRoom
+
+<h2>Edit Chat Room</h2>
+
+<form method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="form-group">
+        <label>Name</label>
+        <input class="form-control" name="Name" value="@Model.Name" />
+    </div>
+
+    <button class="btn btn-primary mt-3">Save</button>
+    <a class="btn btn-secondary mt-3" href="/ChatRoom">Back</a>
+</form>

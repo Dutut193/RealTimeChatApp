@@ -1,0 +1,32 @@
+﻿@model IEnumerable<WebApplication6.Models.Message>
+
+<h2>Messages</h2>
+
+<a class="btn btn-primary" href="/Message/Create">Create New Message</a>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Content</th>
+            <th>User</th>
+            <th>Room</th>
+            <th>Sent At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var msg in Model)
+        {
+            <tr>
+                <td>@msg.Content</td>
+                <td>@msg.User?.Username</td>
+                <td>@msg.ChatRoom?.Name</td>
+                <td>@msg.SentAt</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Message/Edit/@msg.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/Message/Delete/@msg.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

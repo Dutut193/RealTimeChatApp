@@ -1,0 +1,10 @@
+﻿@model WebApplication6.Models.ChatRoom
+
+<h2>Delete Chat Room</h2>
+
+<p>Are you sure you want to delete <strong>@Model.Name</strong>?</p>
+
+<form method="post">
+    <button class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/ChatRoom">Cancel</a>
+</form>

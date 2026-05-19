@@ -1,0 +1,28 @@
+﻿@model IEnumerable<WebApplication6.Models.User>
+
+<h2>Users</h2>
+
+<a class="btn btn-primary" href="/User/Create">Create New User</a>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Display Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Username</td>
+                <td>@u.DisplayName</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/User/Edit/@u.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/User/Delete/@u.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

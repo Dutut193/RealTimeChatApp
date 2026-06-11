@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using WebApplication6.Data;
 using WebApplication6.Models;
 
 namespace WebApplication6.Controllers
@@ -31,15 +30,29 @@ namespace WebApplication6.Controllers
         [HttpPost]
         public IActionResult Create(ChatRoom room)
         {
-            if (ModelState.IsValid)
-            {
-                _db.ChatRooms.Add(room);
-                _db.SaveChanges();
-                return RedirectToAction("Index");
-            }
+            if (!ModelState.IsValid)
+                return View(room);
 
+            _db.ChatRooms.Add(room);
+            _db.SaveChanges();
+            return RedirectToAction("Index");
+        }
+
+        // GET: /ChatRoom/Chat/5
+        public IActionResult Chat(int id)
+        {
+            var room = _db.ChatRooms
+                .Include(r => r.Messages)
+                .ThenInclude(m => m.User)
+                .FirstOrDefault(r => r.Id == id);
+
+            if (room == null)
+                return NotFound();
+
+            ViewBag.Rooms = _db.ChatRooms.ToList(); 
             return View(room);
         }
+
 
         // GET: /ChatRoom/Edit/5
         public IActionResult Edit(int id)

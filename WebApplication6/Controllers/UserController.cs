@@ -28,15 +28,14 @@ public class UserController : Controller
     [HttpPost]
     public IActionResult Create(User user)
     {
-        if (ModelState.IsValid)
-        {
-            _db.Users.Add(user);
-            _db.SaveChanges();
-            return RedirectToAction("Index");
-        }
+        if (!ModelState.IsValid)
+            return Content("MODELSTATE INVALID");
 
-        return View(user);
+        _db.Users.Add(user);
+        _db.SaveChanges();
+        return RedirectToAction("Index");
     }
+
 
     // GET: /User/Edit/5
     public IActionResult Edit(int id)

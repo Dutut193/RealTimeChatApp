@@ -1,0 +1,48 @@
+﻿@model WebApplication6.Models.ChatRoom
+
+<h2>@Model.Name</h2>
+
+<select id="userSelect">
+    @foreach (var u in ViewBag.Users)
+    {
+        <option value="@u.Id">@u.DisplayName</option>
+    }
+</select>
+
+<div id="messages">
+    @foreach (var m in Model.Messages)
+    {
+        <div><b>@m.User.DisplayName</b>: @m.Content (@m.SentAt.ToShortTimeString())</div>
+    }
+</div>
+
+<input id="messageInput" placeholder="Mesaj yaz..." />
+<button id="sendBtn">Gönder</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+
+<script>
+    const roomId = @Model.Id;
+
+    const connection = new signalR.HubConnectionBuilder()
+    .withUrl("/chatHub")
+    .build();
+
+    connection.start().then(() => {
+    connection.invoke("JoinRoom", roomId);
+    });
+
+    connection.on("ReceiveMessage", (user, message, time) => {
+    const div = document.createElement("div");
+    div.innerHTML = `<b>${user}</b>: ${message} (${time})`;
+    document.getElementById("messages").appendChild(div);
+    });
+
+    document.getElementById("sendBtn").addEventListener("click", () => {
+    const userId = document.getElementById("userSelect").value;
+    const msg = document.getElementById("messageInput").value;
+
+    connection.invoke("SendMessage", userId, roomId, msg);
+    document.getElementById("messageInput").value = "";
+    });
+</script>

@@ -1,13 +1,7 @@
-﻿namespace WebApplication6.Models
+﻿using Microsoft.AspNetCore.Identity;
+namespace WebApplication6.Models;
+
+public class User : IdentityUser
 {
-    public class User
-    {
-        public int Id { get; set; }
-
-        public string Username { get; set; }
-
-        public string DisplayName { get; set; }
-
-        public virtual ICollection<Message> Messages { get; set; }
-    }
+    public string DisplayName { get; set; } = "";
 }

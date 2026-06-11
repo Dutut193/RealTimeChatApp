@@ -1,32 +1,25 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using WebApplication6.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebApplication6.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly ApplicationDbContext _db;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ApplicationDbContext db)
         {
-            _logger = logger;
+            _db = db;
         }
 
         public IActionResult Index()
         {
-            return View();
-        }
+            var firstRoom = _db.ChatRooms.FirstOrDefault();
+            if (firstRoom == null)
+                return RedirectToAction("Index", "ChatRoom");
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return RedirectToAction("Chat", "ChatRoom", new { id = firstRoom.Id });
         }
     }
 }

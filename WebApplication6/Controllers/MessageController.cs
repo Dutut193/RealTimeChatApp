@@ -12,7 +12,6 @@ public class MessageController : Controller
         _db = db;
     }
 
-    // GET: /Message
     public IActionResult Index()
     {
         var messages = _db.Messages
@@ -23,45 +22,41 @@ public class MessageController : Controller
         return View(messages);
     }
 
-    // GET: /Message/Create
     public IActionResult Create()
     {
-        ViewBag.UserId = new SelectList(_db.Users, "Id", "Username");
+        ViewBag.UserId = new SelectList(_db.Users, "Id", "UserName");
         ViewBag.ChatRoomId = new SelectList(_db.ChatRooms, "Id", "Name");
         return View();
     }
 
-    // POST: /Message/Create
     [HttpPost]
     public IActionResult Create(Message message)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            message.SentAt = DateTime.Now;
-            _db.Messages.Add(message);
-            _db.SaveChanges();
-            return RedirectToAction("Index");
+            ViewBag.UserId = new SelectList(_db.Users, "Id", "UserName");
+            ViewBag.ChatRoomId = new SelectList(_db.ChatRooms, "Id", "Name");
+            return View(message);
         }
 
-        ViewBag.UserId = new SelectList(_db.Users, "Id", "Username", message.UserId);
-        ViewBag.ChatRoomId = new SelectList(_db.ChatRooms, "Id", "Name", message.ChatRoomId);
+        message.SentAt = DateTime.Now;
+        _db.Messages.Add(message);
+        _db.SaveChanges();
 
-        return View(message);
+        return RedirectToAction("Index");
     }
 
-    // GET: /Message/Edit/5
     public IActionResult Edit(int id)
     {
         var msg = _db.Messages.Find(id);
         if (msg == null) return NotFound();
 
-        ViewBag.UserId = new SelectList(_db.Users, "Id", "Username", msg.UserId);
+        ViewBag.UserId = new SelectList(_db.Users, "Id", "UserName", msg.UserId);
         ViewBag.ChatRoomId = new SelectList(_db.ChatRooms, "Id", "Name", msg.ChatRoomId);
 
         return View(msg);
     }
 
-    // POST: /Message/Edit
     [HttpPost]
     public IActionResult Edit(Message message)
     {
@@ -72,13 +67,12 @@ public class MessageController : Controller
             return RedirectToAction("Index");
         }
 
-        ViewBag.UserId = new SelectList(_db.Users, "Id", "Username", message.UserId);
+        ViewBag.UserId = new SelectList(_db.Users, "Id", "UserName", message.UserId);
         ViewBag.ChatRoomId = new SelectList(_db.ChatRooms, "Id", "Name", message.ChatRoomId);
 
         return View(message);
     }
 
-    // GET: /Message/Delete/5
     public IActionResult Delete(int id)
     {
         var msg = _db.Messages
@@ -91,7 +85,6 @@ public class MessageController : Controller
         return View(msg);
     }
 
-    // POST: /Message/Delete
     [HttpPost, ActionName("Delete")]
     public IActionResult DeleteConfirmed(int id)
     {

@@ -2,12 +2,13 @@
 
 <h2>Create Chat Room</h2>
 
-<form method="post">
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
     <div class="form-group">
-        <label>Name</label>
-        <input class="form-control" name="Name" />
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
     </div>
 
     <button class="btn btn-success mt-3">Create</button>
-    <a class="btn btn-secondary mt-3" href="/ChatRoom">Back</a>
 </form>
